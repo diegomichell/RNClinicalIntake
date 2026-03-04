@@ -1,6 +1,6 @@
-# Welcome to your Expo app 👋
+# Clinical Intake
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native (Expo) clinical intake form with auto-save, debounced validation, and cross-platform persistence.
 
 ## Get started
 
@@ -16,35 +16,18 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+You can open the app in a [development build](https://docs.expo.dev/develop/development-builds/introduction/), [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/), [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/), or [Expo Go](https://expo.dev/go).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Product Note
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+**How does the technical implementation of auto-save/error handling specifically help hit the patient conversion goal?**
 
-## Get a fresh project
+The biggest threat to patient conversion in the clinical intake flow is form abandonment. Every friction point — a lost connection, an accidental back-swipe, a confusing error — is a moment where a potential patient drops off. The auto-save and error handling strategy is designed to eliminate those drop-off moments:
 
-When you're ready, run:
+- **Auto-save:** Patient progress is saved automatically in the background after each field change. Patients never need to think about saving. If they close the app, switch to answer a phone call, or lose internet connection for a moment, their data is persisted locally and synced to the server.
 
-```bash
-npm run reset-project
-```
+- **Non-blocking toast feedback:** Save status is shown via a toast notification. Successful saves confirm progress without interrupting the flow. Errors are indicated clearly with a single tap to retry — no navigation, no modal, no re-entry. The patient stays in the form and in the mindset of completing it.
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- **Local persistence:** Form state survives app restarts via AsyncStorage (native) / localStorage (web). If a patient is interrupted, they can return hours later and resume without losing progress. This reduces the rate of form abandonment by letting more patients complete their submissions.
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Together, these choices help to meet one goal: once a patient starts the form, the path of least resistance is to finish it.
